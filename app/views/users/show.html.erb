@@ -1,0 +1,14 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @user %>
+
+<div>
+  <h1>名前</h1>
+  <p><%= @user.name %></p>
+  <h1>年齢</h1>
+  <p><%= @user.age %></p>
+  <%= link_to "編集", edit_user_path(@user) %> |
+  <%= link_to "一覧", users_path %>
+
+  <%= button_to "削除", @user, method: :delete %>
+</div>
