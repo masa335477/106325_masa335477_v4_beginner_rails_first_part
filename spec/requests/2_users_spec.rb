@@ -10,6 +10,7 @@ RSpec.describe "/users", type: :request do
     it "適切な日本語表記ができている" do
       get users_url
       expect(response).to be_successful
+      expect(body).to match(user.name)
       expect(body).to match('名前')
       expect(body).to match('ユーザー一覧')
     end
