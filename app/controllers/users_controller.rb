@@ -1,5 +1,7 @@
 class UsersController < ApplicationController
   before_action :set_user, only: %i[ show edit update destroy ]
+  before_action :set_index_title, only: :index
+  before_action :set_show_title, only: :show
 
   # GET /users or /users.json
   def index
@@ -22,6 +24,7 @@ class UsersController < ApplicationController
   # POST /users or /users.json
   def create
     @user = User.new(user_params)
+    
 
     respond_to do |format|
       if @user.save
@@ -61,6 +64,14 @@ class UsersController < ApplicationController
     # Use callbacks to share common setup or constraints between actions.
     def set_user
       @user = User.find(params[:id])
+    end
+
+    def set_index_title
+      @index_title = 'ユーザー一覧'
+    end
+
+    def set_show_title
+      @show_title = 'ユーザー詳細'
     end
 
     # Only allow a list of trusted parameters through.
